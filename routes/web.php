@@ -28,6 +28,10 @@ Route::get('/generatereport/rekap', [GenerateReportController::class, 'rekap']);
 Route::get('/profile', [ProfileController::class, 'index']);
 Route::get('/profile/detail', [ProfileController::class, 'detail']);
 Route::get('/loginadmin', [LoginAdminController::class, 'index']);
+Route::post('/logout', [LoginAdminController::class, 'logout'])->name('logout');
 
 Route::resource('/pengaduanku', UserPengaduankuController::class);
 Route::get('/profileuser', [UserProfileController::class, 'index']);
+
+// Authentication Admin
+Route::post('/authadmin', [LoginAdminController::class, 'authadmin']);

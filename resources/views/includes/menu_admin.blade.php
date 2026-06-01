@@ -82,8 +82,11 @@
                                 </p>
                             </a>
                         </li>
-                        <button class="btn btn-secondary btn-md">
-                            <li class="fa fa-sign-out-alt"></li> Logout
+                        <form id="logout-form"action="{{ route('logout')}}" method="POST" style="display:none;">
+                            @csrf
+                        </form> 
+                        <button class="logout-button" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            <li class="icon-exit"></li> Logout
                         </button>
                     </ul>
                 </nav>
