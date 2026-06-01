@@ -29,4 +29,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    //relasi ke tabel pengaduan
+    public function pengaduan()
+    {
+        return $this->hasMany('pengaduan', 'masyarakat_id', 'id');
+    }
+    
+    //relasi ke tabel tanggapan
+    public function tanggapan()
+    {
+        return $this->hasMany('tanggapan', 'users_id', 'id');
+    }
 }
