@@ -35,3 +35,5 @@ Route::get('/profileuser', [UserProfileController::class, 'index']);
 
 // Authentication Admin
 Route::post('/authadmin', [LoginAdminController::class, 'authadmin']);
+Route::any('/dataTableLaporan', [LaporanMasukController::class, 'getDataLaporan']);
+Route::post('/pegawai', [PegawaiController::class, 'store'])->name('pegawai.store');

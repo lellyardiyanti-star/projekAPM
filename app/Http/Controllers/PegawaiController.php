@@ -57,7 +57,8 @@ class PegawaiController extends Controller
              'title'   => 'APM | Pegawai',
             'header'       => 'Pegawai',
             'breadcrumb1'  => 'Pegawai',
-            'breadcrumb2'  => 'Edit'
+            'breadcrumb2'  => 'Edit',
+            'dataPegawai'  =>  User::where('id', $id)->first()
         ]);
     }
 
@@ -66,7 +67,30 @@ class PegawaiController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+         $request->validate([
+            'textNik' => 'required',
+            'textNama' => 'required',
+            'selectJenisKelamin' => 'required',
+            'textNoTelepon' => 'required',
+            'textAlamat' => 'required',
+            'textEmail' => 'required',
+            'textPassword' => 'required',
+            'selectJabatan'  => 'required'
+
+        ]);
+        $dataSimpanPegawai = [
+            'nik'  => $request ->textNik,
+            'name' => $request ->textNama,
+            'jeniskelamin' => $request->selectJenisKelamin,
+            'notelepon'    => $request->textNoTelepon,
+            'alamat'       => $request->textAlamat,
+            'email'        => $request->textEmail,
+            'password'     => bcrypt($request->textPassword),
+            'jabatan'      => $request->selectJabatan,
+            'role'         => 'Pegawai'
+        ];
+         User::where('id', $id)->update($dataSimpanPegawai);
+        return redirect('/Pegawai');
     }
 
     /**
